@@ -1,0 +1,43 @@
+<div class="article-page">
+  <div class="banner">
+    <div class="container">
+      <h1 class="display-4 mb-3"><%= @article.title %></h1>
+      <p class="lead text-muted mb-4"><%= @article.description %></p>
+
+      <div class="article-meta">
+        <span class="author"><%= @article.user.name %></span>
+        <span class="date"><%= @article.created_at.strftime("%m %d, %Y") %></span>
+
+        <% if logged_in? && current_user == @article.user %>
+          <div class="article-actions mt-3">
+            <%= link_to "Edit Article", edit_article_path(@article), class: "btn btn-sm btn-outline-secondary" %>
+            <%= link_to "Delete Article", article_path(@article),
+                        data: {
+                          turbo_method: :delete,
+                          turbo_confirm: "Are you sure?"
+                        },
+                        class: "btn btn-sm btn-outline-danger" %>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+
+  <div class="container page">
+    <div class="row article-content">
+      <div class="col-md-12">
+        <div class="article-body">
+          <%= simple_format(@article.body) %>
+        </div>
+
+        <% if @article.tags.present? %>
+          <div class="tag-list">
+            <% @article.tags.split(',').each do |tag| %>
+              <span class="tag-default tag-pill"><%= tag.strip %></span>
+            <% end %>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+</div>
